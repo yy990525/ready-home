@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -9,7 +8,6 @@
         @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 
         :root {
-            /* 浅色主题 */
             --bg-color: #f3f4f6;
             --card-bg: #ffffff;
             --text-main: #111827;
@@ -17,15 +15,13 @@
             --color-work: #10b981;
             --color-lunch: #f59e0b;
             --color-blue: #3b82f6;
-            --color-overtime: #ef4444;
-            /* 加班红 */
+            --color-overtime: #ef4444; 
             --border-color: #e5e7eb;
             --track-bg: #e5e7eb;
             --input-bg: #f9fafb;
         }
 
         [data-theme="dark"] {
-            /* 深色主题 */
             --bg-color: #111827;
             --card-bg: #1f2937;
             --text-main: #f9fafb;
@@ -39,15 +35,10 @@
             --input-bg: #111827;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
         body {
-            font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+            font-family: "Helvetica Neue", Helvetica, "PingFang SC", Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             display: flex;
@@ -57,730 +48,347 @@
             transition: background-color 0.3s;
         }
 
-        .dashboard {
-            width: 100%;
-            max-width: 500px;
-            /* 调整为更紧凑的宽度，防止留白过多 */
-            padding: 30px 20px;
-        }
+        .dashboard { width: 100%; max-width: 500px; padding: 30px 20px; }
 
         .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid var(--text-main);
-            padding-bottom: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 30px; border-bottom: 2px solid var(--text-main); padding-bottom: 15px;
         }
-
-        .header h1 {
-            font-size: 22px;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
+        .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
 
         .actions button {
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-size: 20px;
-            cursor: pointer;
-            margin-left: 15px;
-            transition: opacity 0.2s;
+            background: none; border: none; color: var(--text-main);
+            font-size: 20px; cursor: pointer; margin-left: 15px;
         }
 
-        .actions button:hover {
-            opacity: 0.6;
-        }
-
-        .view {
-            display: none;
-        }
-
-        .view.active {
-            display: block;
-            animation: fade 0.3s ease-in-out;
-        }
-
-        @keyframes fade {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        .view { display: none; }
+        .view.active { display: block; animation: fade 0.3s ease-in-out; }
+        @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         .status-box {
-            background-color: var(--card-bg);
-            padding: 30px 20px;
-            border-radius: 6px;
-            text-align: center;
-            border: 1px solid var(--border-color);
+            background-color: var(--card-bg); padding: 30px 20px; border-radius: 6px;
+            text-align: center; border: 1px solid var(--border-color);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         }
 
         .tag {
-            display: inline-block;
-            padding: 6px 14px;
-            background-color: var(--text-main);
-            color: var(--card-bg);
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-            border-radius: 4px;
+            display: inline-block; padding: 6px 14px; background-color: var(--text-main);
+            color: var(--card-bg); font-size: 14px; font-weight: bold;
+            margin-bottom: 20px; border-radius: 4px;
         }
 
-        .digital-font {
-            font-family: 'Share Tech Mono', monospace;
-        }
-
+        .digital-font { font-family: 'Share Tech Mono', monospace; }
         .digital-clock {
-            font-size: 64px;
-            /* 稍微调小一点防止小屏溢出 */
-            color: var(--text-main);
-            line-height: 1;
-            margin-bottom: 15px;
-            letter-spacing: -2px;
-            transition: color 0.3s;
-            font-variant-numeric: tabular-nums;
+            font-size: 64px; color: var(--text-main); line-height: 1;
+            margin-bottom: 15px; letter-spacing: -2px; font-variant-numeric: tabular-nums;
         }
 
-        /* 进度条 */
-        .progress-section {
-            margin: 40px 0 30px;
-            text-align: left;
-        }
-
-        .progress-title {
-            font-size: 14px;
-            color: var(--text-sub);
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
-            font-weight: bold;
-        }
-
-        .progress-bar-flat {
-            position: relative;
-            height: 12px;
-            background-color: var(--track-bg);
-            border-radius: 4px;
-        }
-
-        .layer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .seg-work {
-            background-color: rgba(16, 185, 129, 0.15);
-            height: 100%;
-        }
-
-        .seg-lunch {
-            background-color: rgba(245, 158, 11, 0.15);
-            height: 100%;
-        }
-
-        .fill-layer {
-            clip-path: inset(0 100% 0 0);
-            transition: clip-path 1s linear;
-        }
-
-        .fill-layer .seg-work {
-            background-color: var(--color-work);
-        }
-
-        .fill-layer .seg-lunch {
-            background-color: var(--color-lunch);
-        }
+        .progress-section { margin: 40px 0 30px; text-align: left; }
+        .progress-title { font-size: 14px; color: var(--text-sub); margin-bottom: 15px; display: flex; justify-content: space-between; font-weight: bold; }
+        .progress-bar-flat { position: relative; height: 12px; background-color: var(--track-bg); border-radius: 4px; }
+        .layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; border-radius: 4px; overflow: hidden; }
+        .seg-work { background-color: rgba(16, 185, 129, 0.15); height: 100%; }
+        .seg-lunch { background-color: rgba(245, 158, 11, 0.15); height: 100%; }
+        .fill-layer { clip-path: inset(0 100% 0 0); transition: clip-path 1s linear; }
+        .fill-layer .seg-work { background-color: var(--color-work); }
+        .fill-layer .seg-lunch { background-color: var(--color-lunch); }
 
         .marker {
-            position: absolute;
-            top: -6px;
-            left: 0%;
-            width: 4px;
-            height: 24px;
-            background-color: var(--text-main);
-            transform: translateX(-50%);
-            transition: left 1s linear;
-            border-radius: 2px;
+            position: absolute; top: -6px; left: 0%; width: 4px; height: 24px;
+            background-color: var(--text-main); transform: translateX(-50%); transition: left 1s linear;
         }
 
-        /* 统计数据 */
-        .stats-row {
-            display: flex;
-            border-top: 1px solid var(--border-color);
-            margin-top: 30px;
-            padding-top: 25px;
-        }
+        .stats-row { display: flex; border-top: 1px solid var(--border-color); margin-top: 30px; padding-top: 25px; }
+        .stat-item { flex: 1; text-align: left; border-right: 1px solid var(--border-color); padding: 0 15px; }
+        .stat-item:last-child { border-right: none; }
+        .stat-label { font-size: 13px; color: var(--text-sub); margin-bottom: 8px; font-weight: bold;}
+        .stat-value { font-size: 28px; color: var(--text-main); font-weight: bold; }
 
-        .stat-item {
-            flex: 1;
-            text-align: left;
-            border-right: 1px solid var(--border-color);
-            padding: 0 15px;
-        }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--text-sub); font-weight: bold; }
 
-        .stat-item:last-child {
-            border-right: none;
-        }
-
-        .stat-label {
-            font-size: 13px;
-            color: var(--text-sub);
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        .stat-value {
-            font-size: 28px;
-            color: var(--text-main);
-            font-weight: bold;
-        }
-
-        /* 手动输入的时间控件 (重点修复溢出问题) */
-        .form-group {
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 13px;
-            color: var(--text-sub);
-            font-weight: bold;
-        }
-
-        .custom-time-picker {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            /* 确保不超过父容器 */
-        }
-
+        .custom-time-picker { display: flex; align-items: center; gap: 10px; width: 100%; }
         .custom-time-picker input {
-            flex: 1;
-            /* 平分剩余空间 */
-            min-width: 0;
-            /* 【关键代码】：防止 flex 子项被内容撑破容器 */
-            width: 100%;
-            padding: 12px 0;
-            font-size: 20px;
-            color: var(--text-main);
-            background-color: var(--input-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            outline: none;
-            text-align: center;
+            flex: 1; min-width: 0; width: 100%; padding: 12px 0; font-size: 20px; 
+            color: var(--text-main); background-color: var(--input-bg); border: 1px solid var(--border-color);
+            border-radius: 4px; outline: none; text-align: center;
         }
+        .custom-time-picker input:focus { border-color: var(--color-blue); }
 
-        .custom-time-picker input:focus {
-            border-color: var(--color-blue);
-        }
+        .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 1px solid var(--border-color); }
+        .toggle-row label { margin-bottom: 0; color: var(--text-main); font-size: 14px; font-weight: bold; }
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--track-bg); transition: .3s; border-radius: 12px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: var(--text-sub); transition: .3s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--color-blue); }
+        input:checked + .slider:before { transform: translateX(20px); background-color: #fff; }
 
-        .custom-time-picker span {
-            font-size: 20px;
-            font-weight: bold;
-            color: var(--text-main);
-            padding-bottom: 4px;
-            flex-shrink: 0;
-            /* 保证冒号不被挤压 */
-        }
-
-        /* 拨动开关 */
-        .toggle-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 0;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .toggle-row label {
-            margin-bottom: 0;
-            color: var(--text-main);
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 44px;
-            height: 24px;
-            flex-shrink: 0;
-        }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: var(--track-bg);
-            transition: .3s;
-            border-radius: 12px;
-        }
-
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 18px;
-            width: 18px;
-            left: 3px;
-            bottom: 3px;
-            background-color: var(--text-sub);
-            transition: .3s;
-            border-radius: 50%;
-        }
-
-        input:checked+.slider {
-            background-color: var(--color-blue);
-        }
-
-        input:checked+.slider:before {
-            transform: translateX(20px);
-            background-color: #fff;
-        }
-
-        .btn-flat {
-            width: 100%;
-            padding: 14px;
-            background-color: var(--text-main);
-            color: var(--card-bg);
-            border: none;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 20px;
-            border-radius: 4px;
-            transition: opacity 0.2s;
-        }
-
-        .btn-flat:hover {
-            opacity: 0.8;
-        }
-
-        /* 适配极小屏幕 */
-        @media (max-width: 360px) {
-            .digital-clock {
-                font-size: 52px;
-            }
-
-            .stat-value {
-                font-size: 24px;
-            }
-        }
+        .btn-flat { width: 100%; padding: 14px; background-color: var(--text-main); color: var(--card-bg); border: none; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 4px; }
     </style>
 </head>
-
 <body>
 
-    <div class="dashboard">
-        <div class="header">
-            <h1>下班倒计时</h1>
-            <div class="actions">
-                <button id="theme-toggle" title="切换深浅模式">◐</button>
-                <button id="settings-btn" title="配置 (自动保存)">⚙</button>
-            </div>
+<div class="dashboard">
+    <div class="header">
+        <h1>下班倒计时</h1>
+        <div class="actions">
+            <button id="theme-toggle" title="切换模式">◐</button>
+            <button id="settings-btn" title="配置">⚙</button>
         </div>
+    </div>
 
-        <div id="main-view" class="view active">
-            <div class="status-box">
-                <div class="tag" id="status-tag">工作中</div>
-                <div class="digital-clock digital-font" id="countdown">00:00:00</div>
-
-                <div class="progress-section">
-                    <div class="progress-title">
-                        <span>今日总进度</span>
-                        <span id="progress-text" class="digital-font" style="font-size: 16px;">0.00%</span>
-                    </div>
-
-                    <div class="progress-bar-flat">
-                        <div class="layer track-layer" id="track-layer">
-                            <div class="seg-work"></div>
-                            <div class="seg-lunch"></div>
-                            <div class="seg-work"></div>
-                        </div>
-                        <div class="layer fill-layer" id="fill-layer">
-                            <div class="seg-work"></div>
-                            <div class="seg-lunch"></div>
-                            <div class="seg-work"></div>
-                        </div>
-                        <div class="marker" id="progress-marker"></div>
-                    </div>
+    <div id="main-view" class="view active">
+        <div class="status-box">
+            <div class="tag" id="status-tag">工作中</div>
+            <div class="digital-clock digital-font" id="countdown">00:00:00</div>
+            
+            <div class="progress-section">
+                <div class="progress-title">
+                    <span>今日总进度</span>
+                    <span id="progress-text" class="digital-font" style="font-size: 16px;">0.00%</span>
                 </div>
-
-                <div class="stats-row">
-                    <div class="stat-item">
-                        <div class="stat-label">剩余工作时间(分)</div>
-                        <div class="stat-value digital-font" id="minutes-left">0</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">午休总时长(分)</div>
-                        <div class="stat-value digital-font" id="lunch-duration">0</div>
-                    </div>
+                <div class="progress-bar-flat">
+                    <div class="layer track-layer" id="track-layer"><div class="seg-work"></div><div class="seg-lunch"></div><div class="seg-work"></div></div>
+                    <div class="layer fill-layer" id="fill-layer"><div class="seg-work"></div><div class="seg-lunch"></div><div class="seg-work"></div></div>
+                    <div class="marker" id="progress-marker"></div>
                 </div>
             </div>
-        </div>
 
-        <div id="config-view" class="view">
-            <div class="status-box">
-                <div class="form-group">
-                    <label>上班时间</label>
-                    <div class="custom-time-picker digital-font" id="picker-work-start">
-                        <input type="text" class="hr" maxlength="2"><span>:</span><input type="text" class="min"
-                            maxlength="2">
-                    </div>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-label">剩余工作时间(分)</div>
+                    <div class="stat-value digital-font" id="minutes-left">0</div>
                 </div>
-                <div class="form-group">
-                    <label>午休开始</label>
-                    <div class="custom-time-picker digital-font" id="picker-lunch-start">
-                        <input type="text" class="hr" maxlength="2"><span>:</span><input type="text" class="min"
-                            maxlength="2">
-                    </div>
+                <div class="stat-item">
+                    <div class="stat-label">午休总时长(分)</div>
+                    <div class="stat-value digital-font" id="lunch-duration">0</div>
                 </div>
-                <div class="form-group">
-                    <label>午休结束</label>
-                    <div class="custom-time-picker digital-font" id="picker-lunch-end">
-                        <input type="text" class="hr" maxlength="2"><span>:</span><input type="text" class="min"
-                            maxlength="2">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>下班时间</label>
-                    <div class="custom-time-picker digital-font" id="picker-work-end">
-                        <input type="text" class="hr" maxlength="2"><span>:</span><input type="text" class="min"
-                            maxlength="2">
-                    </div>
-                </div>
-
-                <div class="form-group toggle-row" style="margin-top: 25px;">
-                    <label>开启浏览器弹窗提醒</label>
-                    <label class="switch">
-                        <input type="checkbox" id="notify-toggle">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                <div class="form-group toggle-row" style="margin-top: 0; margin-bottom: 5px;">
-                    <label>周末免打扰 (双休自动隐藏)</label>
-                    <label class="switch">
-                        <input type="checkbox" id="weekend-toggle">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <button class="btn-flat" id="save-btn">完成并返回</button>
             </div>
         </div>
     </div>
 
-    <script>
-        const defaultConfig = {
-            workStart: '09:00',
-            lunchStart: '11:45',
-            lunchEnd: '13:00',
-            workEnd: '17:30',
-            theme: 'dark',
-            enableNotify: false,
-            skipWeekend: true
-        };
+    <div id="config-view" class="view">
+        <div class="status-box">
+            <div class="form-group"><label>上班时间</label><div class="custom-time-picker digital-font" id="picker-work-start"><input type="text" class="hr" maxlength="2"><span>:</span><input type="text" class="min" maxlength="2"></div></div>
+            <div class="form-group"><label>午休开始</label><div class="custom-time-picker digital-font" id="picker-lunch-start"><input type="text" class="hr" maxlength="2"><span>:</span><input type="text" class="min" maxlength="2"></div></div>
+            <div class="form-group"><label>午休结束</label><div class="custom-time-picker digital-font" id="picker-lunch-end"><input type="text" class="hr" maxlength="2"><span>:</span><input type="text" class="min" maxlength="2"></div></div>
+            <div class="form-group"><label>下班时间</label><div class="custom-time-picker digital-font" id="picker-work-end"><input type="text" class="hr" maxlength="2"><span>:</span><input type="text" class="min" maxlength="2"></div></div>
 
-        let config = JSON.parse(localStorage.getItem('offWorkConfigFlatV4')) || defaultConfig;
-        let timerInterval;
-        let lastNotifiedMinute = -1;
+            <div class="form-group toggle-row" style="margin-top: 25px;"><label>开启浏览器弹窗提醒</label><label class="switch"><input type="checkbox" id="notify-toggle"><span class="slider"></span></label></div>
+            <div class="form-group toggle-row" style="margin-top: 0;"><label>周末免打扰 (自动隐藏)</label><label class="switch"><input type="checkbox" id="weekend-toggle"><span class="slider"></span></label></div>
 
-        const mainView = document.getElementById('main-view');
-        const configView = document.getElementById('config-view');
-        const trackSegments = document.getElementById('track-layer').children;
-        const fillSegments = document.getElementById('fill-layer').children;
-        const notifyToggle = document.getElementById('notify-toggle');
-        const weekendToggle = document.getElementById('weekend-toggle');
+            <button class="btn-flat" id="save-btn">完成并返回</button>
+        </div>
+    </div>
+</div>
 
-        function init() {
-            bindInputEvents();
-            applyTheme(config.theme);
-            updateSegmentWidths();
-            updateMainView();
-            startTimer();
-        }
+<script>
+    const defaultConfig = {
+        workStart: '09:00', lunchStart: '11:45', lunchEnd: '13:00', workEnd: '17:30',
+        theme: 'dark', enableNotify: false, skipWeekend: true 
+    };
 
-        document.getElementById('theme-toggle').addEventListener('click', () => {
-            config.theme = config.theme === 'light' ? 'dark' : 'light';
-            applyTheme(config.theme);
-            saveConfig();
-        });
+    let config = JSON.parse(localStorage.getItem('offWorkConfigFinal')) || defaultConfig;
+    let timerInterval;
+    let lastAutoNotifyMinute = -1; 
 
-        function applyTheme(theme) {
-            if (theme === 'dark') document.body.setAttribute('data-theme', 'dark');
-            else document.body.removeAttribute('data-theme');
-        }
+    const mainView = document.getElementById('main-view');
+    const configView = document.getElementById('config-view');
+    const trackSegments = document.getElementById('track-layer').children;
+    const fillSegments = document.getElementById('fill-layer').children;
+    const notifyToggle = document.getElementById('notify-toggle');
+    const weekendToggle = document.getElementById('weekend-toggle');
 
-        document.getElementById('settings-btn').addEventListener('click', toggleViews);
-        document.getElementById('save-btn').addEventListener('click', toggleViews);
+    function init() {
+        bindInputEvents(); 
+        applyTheme(config.theme);
+        updateSegmentWidths();
+        updateMainView();
+        startTimer();
+        
+        // 【核心新增：监听标签页切回】
+        document.addEventListener('visibilitychange', handleTabFocus);
+    }
 
-        function toggleViews() {
-            if (mainView.classList.contains('active')) {
-                fillConfigForm();
-                mainView.classList.remove('active');
-                configView.classList.add('active');
+    // 当用户切回到此标签页时触发
+    function handleTabFocus() {
+        if (document.visibilityState === 'visible' && config.enableNotify) {
+            const now = new Date();
+            const end = parseTime(config.workEnd);
+            const start = parseTime(config.workStart);
+            const isWeekend = now.getDay() === 0 || now.getDay() === 6;
+
+            if (config.skipWeekend && isWeekend) return;
+
+            // 计算物理剩余时间
+            let physicalRemainingMs = end - now;
+            
+            if (physicalRemainingMs > 0) {
+                const mins = Math.ceil(physicalRemainingMs / 60000);
+                showToastNotification(`您好！距离下班还有 ${mins} 分钟，加油！`);
             } else {
-                saveFromForm();
-                configView.classList.remove('active');
-                mainView.classList.add('active');
-                updateSegmentWidths();
-                updateMainView();
+                showToastNotification(`已经下班啦！快收工回家享受生活吧！`);
             }
         }
+    }
 
-        // 限制输入规则
-        function bindInputEvents() {
-            document.querySelectorAll('.custom-time-picker').forEach(picker => {
-                const hr = picker.querySelector('.hr');
-                const min = picker.querySelector('.min');
-
-                hr.addEventListener('input', function () {
-                    this.value = this.value.replace(/\D/g, '');
-                    if (parseInt(this.value) > 23) this.value = '23';
-                });
-                hr.addEventListener('blur', function () {
-                    if (this.value) this.value = this.value.padStart(2, '0');
-                    else this.value = '00';
-                });
-
-                min.addEventListener('input', function () {
-                    this.value = this.value.replace(/\D/g, '');
-                    if (parseInt(this.value) > 59) this.value = '59';
-                });
-                min.addEventListener('blur', function () {
-                    if (this.value) this.value = this.value.padStart(2, '0');
-                    else this.value = '00';
-                });
+    function showToastNotification(message) {
+        if (Notification.permission === "granted") {
+            new Notification("下班进度播报", {
+                body: message,
+                icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>⏲️</text></svg>"
             });
         }
+    }
 
-        function setPickerValue(id, timeStr) {
-            const [h, m] = timeStr.split(':');
-            const picker = document.getElementById(id);
-            picker.querySelector('.hr').value = h;
-            picker.querySelector('.min').value = m;
+    // 常规逻辑保持不变
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+        config.theme = config.theme === 'light' ? 'dark' : 'light';
+        applyTheme(config.theme);
+        saveConfig();
+    });
+
+    function applyTheme(theme) {
+        document.body.setAttribute('data-theme', theme === 'dark' ? 'dark' : '');
+    }
+
+    document.getElementById('settings-btn').addEventListener('click', toggleViews);
+    document.getElementById('save-btn').addEventListener('click', toggleViews);
+
+    function toggleViews() {
+        if (mainView.classList.contains('active')) {
+            fillConfigForm();
+            mainView.classList.remove('active');
+            configView.classList.add('active');
+        } else {
+            saveFromForm();
+            configView.classList.remove('active');
+            mainView.classList.add('active');
+            updateSegmentWidths();
+            updateMainView();
+        }
+    }
+
+    function bindInputEvents() {
+        document.querySelectorAll('.custom-time-picker input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, ''); 
+                let val = parseInt(this.value);
+                if (this.classList.contains('hr') && val > 23) this.value = '23';
+                if (this.classList.contains('min') && val > 59) this.value = '59';
+            });
+            input.addEventListener('blur', function() {
+                this.value = this.value ? this.value.padStart(2, '0') : '00';
+            });
+        });
+    }
+
+    function fillConfigForm() {
+        const setV = (id, time) => {
+            const [h, m] = time.split(':');
+            const p = document.getElementById(id);
+            p.querySelector('.hr').value = h; p.querySelector('.min').value = m;
+        };
+        setV('picker-work-start', config.workStart);
+        setV('picker-lunch-start', config.lunchStart);
+        setV('picker-lunch-end', config.lunchEnd);
+        setV('picker-work-end', config.workEnd);
+        notifyToggle.checked = config.enableNotify;
+        weekendToggle.checked = config.skipWeekend;
+    }
+
+    function saveFromForm() {
+        const getV = (id) => {
+            const p = document.getElementById(id);
+            return `${p.querySelector('.hr').value.padStart(2,'0')}:${p.querySelector('.min').value.padStart(2,'0')}`;
+        };
+        config.workStart = getV('picker-work-start');
+        config.lunchStart = getV('picker-lunch-start');
+        config.lunchEnd = getV('picker-lunch-end');
+        config.workEnd = getV('picker-work-end');
+        config.enableNotify = notifyToggle.checked;
+        config.skipWeekend = weekendToggle.checked;
+        if (config.enableNotify) Notification.requestPermission();
+        saveConfig();
+    }
+
+    function saveConfig() { localStorage.setItem('offWorkConfigFinal', JSON.stringify(config)); }
+
+    function parseTime(timeStr) {
+        const [h, m] = timeStr.split(':').map(Number);
+        const d = new Date(); d.setHours(h, m, 0, 0); return d;
+    }
+
+    function updateSegmentWidths() {
+        const s = parseTime(config.workStart), ls = parseTime(config.lunchStart), le = parseTime(config.lunchEnd), e = parseTime(config.workEnd);
+        const total = e - s; if (total <= 0) return;
+        const p1 = (ls - s) / total * 100, p2 = (le - ls) / total * 100, p3 = (e - le) / total * 100;
+        [trackSegments, fillSegments].forEach(layer => {
+            layer[0].style.width = p1+'%'; layer[1].style.width = p2+'%'; layer[2].style.width = p3+'%';
+        });
+    }
+
+    function formatTimeMs(ms) {
+        const h = Math.floor(ms/3600000).toString().padStart(2,'0'), m = Math.floor((ms%3600000)/60000).toString().padStart(2,'0'), s = Math.floor((ms%60000)/1000).toString().padStart(2,'0');
+        return `${h}:${m}:${s}`;
+    }
+
+    function updateMainView() {
+        if (configView.classList.contains('active')) return;
+        const now = new Date();
+        const isWeekend = now.getDay() === 0 || now.getDay() === 6;
+        
+        if (config.skipWeekend && isWeekend) {
+            document.getElementById('status-tag').innerText = "周末休息";
+            document.getElementById('countdown').innerText = "周末愉快";
+            document.getElementById('countdown').style.fontFamily = "inherit";
+            document.getElementById('fill-layer').style.clipPath = `inset(0 0% 0 0)`;
+            document.getElementById('progress-marker').style.left = `100%`;
+            return;
         }
 
-        function getPickerValue(id) {
-            const picker = document.getElementById(id);
-            const h = picker.querySelector('.hr').value.padStart(2, '0') || '00';
-            const m = picker.querySelector('.min').value.padStart(2, '0') || '00';
-            return `${h}:${m}`;
+        const s = parseTime(config.workStart), ls = parseTime(config.lunchStart), le = parseTime(config.lunchEnd), e = parseTime(config.workEnd);
+        const physicalTotal = e - s;
+        let elapsed = Math.min(Math.max(0, now - s), physicalTotal);
+        let percent = (elapsed / physicalTotal) * 100;
+
+        document.getElementById('fill-layer').style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+        document.getElementById('progress-marker').style.left = `${percent}%`;
+        document.getElementById('progress-text').innerText = `${percent.toFixed(2)}%`;
+
+        const pureTotal = (ls - s) + (e - le);
+        document.getElementById('lunch-duration').innerText = Math.round((le - ls) / 60000);
+
+        let pureWorked = 0, status = "工作中", color = "var(--text-main)", timeStr = "";
+
+        if (now < s) { status = "未上班"; pureWorked = 0; timeStr = formatTimeMs(s - now); }
+        else if (now >= e) { status = "加班中"; color = "var(--color-overtime)"; pureWorked = pureTotal; timeStr = "+" + formatTimeMs(now - e); }
+        else if (now >= ls && now < le) { status = "午休中"; color = "var(--color-lunch)"; pureWorked = ls - s; timeStr = formatTimeMs(e - now); }
+        else {
+            status = "工作中"; pureWorked = (now < ls) ? (now - s) : ((ls - s) + (now - le));
+            timeStr = formatTimeMs(e - now);
         }
 
-        function fillConfigForm() {
-            setPickerValue('picker-work-start', config.workStart);
-            setPickerValue('picker-lunch-start', config.lunchStart);
-            setPickerValue('picker-lunch-end', config.lunchEnd);
-            setPickerValue('picker-work-end', config.workEnd);
-            notifyToggle.checked = config.enableNotify;
-            weekendToggle.checked = config.skipWeekend;
-        }
+        document.getElementById('status-tag').innerText = status;
+        document.getElementById('status-tag').style.backgroundColor = (status==="加班中") ? "var(--color-overtime)" : (status==="午休中"?"var(--color-lunch)":"var(--text-main)");
+        document.getElementById('countdown').innerText = timeStr;
+        document.getElementById('countdown').style.color = color;
+        document.getElementById('minutes-left').innerText = Math.max(0, Math.ceil((pureTotal - pureWorked) / 60000));
 
-        function saveFromForm() {
-            config.workStart = getPickerValue('picker-work-start');
-            config.lunchStart = getPickerValue('picker-lunch-start');
-            config.lunchEnd = getPickerValue('picker-lunch-end');
-            config.workEnd = getPickerValue('picker-work-end');
-            config.enableNotify = notifyToggle.checked;
-            config.skipWeekend = weekendToggle.checked;
-
-            if (config.enableNotify) requestNotificationPermission();
-            saveConfig();
-        }
-
-        function saveConfig() { localStorage.setItem('offWorkConfigFlatV4', JSON.stringify(config)); }
-
-        function parseTime(timeStr) {
-            const [hours, minutes] = timeStr.split(':').map(Number);
-            const d = new Date();
-            d.setHours(hours, minutes, 0, 0);
-            return d;
-        }
-
-        function updateSegmentWidths() {
-            const start = parseTime(config.workStart);
-            const lunchStart = parseTime(config.lunchStart);
-            const lunchEnd = parseTime(config.lunchEnd);
-            const end = parseTime(config.workEnd);
-
-            const totalMs = end - start;
-            if (totalMs <= 0) return;
-
-            const p1 = Math.max(0, (lunchStart - start) / totalMs * 100);
-            const p2 = Math.max(0, (lunchEnd - lunchStart) / totalMs * 100);
-            const p3 = Math.max(0, (end - lunchEnd) / totalMs * 100);
-
-            trackSegments[0].style.width = `${p1}%`;
-            trackSegments[1].style.width = `${p2}%`;
-            trackSegments[2].style.width = `${p3}%`;
-
-            fillSegments[0].style.width = `${p1}%`;
-            fillSegments[1].style.width = `${p2}%`;
-            fillSegments[2].style.width = `${p3}%`;
-        }
-
-        function requestNotificationPermission() {
-            if (!("Notification" in window)) {
-                alert("您的浏览器不支持桌面通知功能。");
-                config.enableNotify = false;
-            } else if (Notification.permission !== "denied" && Notification.permission !== "granted") {
-                Notification.requestPermission().then(permission => {
-                    if (permission !== "granted") config.enableNotify = false;
-                    saveConfig();
-                });
+        // 临近下班自动提醒
+        let rem = e - now;
+        if (config.enableNotify && rem > 0 && rem <= 300000) {
+            let curMin = now.getMinutes();
+            if (curMin !== lastAutoNotifyMinute) {
+                lastAutoNotifyMinute = curMin;
+                showToastNotification(`⚠️ 距离下班仅剩 ${Math.ceil(rem/60000)} 分钟！`);
             }
         }
+    }
 
-        function checkAndNotify(physicalRemainingMs) {
-            if (!config.enableNotify || Notification.permission !== "granted") return;
-
-            if (physicalRemainingMs > 0 && physicalRemainingMs <= 5 * 60 * 1000) {
-                const currentMinute = new Date().getMinutes();
-                if (currentMinute !== lastNotifiedMinute) {
-                    lastNotifiedMinute = currentMinute;
-                    const minutesLeft = Math.ceil(physicalRemainingMs / 60000);
-                    new Notification("⚠️ 准备下班", {
-                        body: `距离下班仅剩 ${minutesLeft} 分钟！记得保存文件、清理桌面。`,
-                        icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>💼</text></svg>"
-                    });
-                }
-            } else if (physicalRemainingMs <= 0) {
-                lastNotifiedMinute = -1;
-            }
-        }
-
-        function formatTimeMs(ms) {
-            const h = Math.floor(ms / 3600000).toString().padStart(2, '0');
-            const m = Math.floor((ms % 3600000) / 60000).toString().padStart(2, '0');
-            const s = Math.floor((ms % 60000) / 1000).toString().padStart(2, '0');
-            return `${h}:${m}:${s}`;
-        }
-
-        function updateMainView() {
-            if (configView.classList.contains('active')) return;
-
-            const now = new Date();
-
-            // 双休检测逻辑
-            const isWeekend = now.getDay() === 0 || now.getDay() === 6;
-            if (config.skipWeekend && isWeekend) {
-                document.getElementById('status-tag').innerText = "周末休息";
-                document.getElementById('status-tag').style.backgroundColor = "var(--color-blue)";
-                document.getElementById('countdown').innerText = "周末愉快";
-                document.getElementById('countdown').style.color = "var(--color-blue)";
-                document.getElementById('countdown').style.fontFamily = "inherit"; // 中文不适用电子字体
-                document.getElementById('fill-layer').style.clipPath = `inset(0 0% 0 0)`;
-                document.getElementById('progress-marker').style.left = `100%`;
-                document.getElementById('progress-text').innerText = `100.00%`;
-                document.getElementById('minutes-left').innerText = 0;
-                return;
-            } else {
-                document.getElementById('countdown').style.fontFamily = "'Share Tech Mono', monospace";
-            }
-
-            const start = parseTime(config.workStart);
-            const lunchStart = parseTime(config.lunchStart);
-            const lunchEnd = parseTime(config.lunchEnd);
-            const end = parseTime(config.workEnd);
-
-            // 1. 总体进度计算
-            const physicalTotalMs = end - start;
-            let elapsedPhysicalMs = now - start;
-            if (elapsedPhysicalMs < 0) elapsedPhysicalMs = 0;
-            if (elapsedPhysicalMs > physicalTotalMs) elapsedPhysicalMs = physicalTotalMs;
-
-            let totalPercent = (elapsedPhysicalMs / physicalTotalMs) * 100;
-            document.getElementById('fill-layer').style.clipPath = `inset(0 ${100 - totalPercent}% 0 0)`;
-            document.getElementById('progress-marker').style.left = `${totalPercent}%`;
-            document.getElementById('progress-text').innerText = `${totalPercent.toFixed(2)}%`;
-
-            // 2. 纯工作时间数据
-            const pureWorkTotalMs = (lunchStart - start) + (end - lunchEnd);
-            const lunchDurationMins = Math.round((lunchEnd - lunchStart) / 60000);
-            document.getElementById('lunch-duration').innerText = lunchDurationMins > 0 ? lunchDurationMins : 0;
-
-            let pureWorkedMs = 0;
-            let isBeforeWork = false, isLunching = false, isOvertime = false;
-
-            if (now < start) isBeforeWork = true;
-            else if (now >= end) { isOvertime = true; pureWorkedMs = pureWorkTotalMs; }
-            else if (now >= start && now < lunchStart) pureWorkedMs = now - start;
-            else if (now >= lunchStart && now < lunchEnd) { isLunching = true; pureWorkedMs = lunchStart - start; }
-            else if (now >= lunchEnd && now < end) pureWorkedMs = (lunchStart - start) + (now - lunchEnd);
-
-            let pureRemainingMs = pureWorkTotalMs - pureWorkedMs;
-            if (isBeforeWork) pureRemainingMs = pureWorkTotalMs;
-            if (isOvertime) pureRemainingMs = 0;
-            document.getElementById('minutes-left').innerText = Math.ceil(pureRemainingMs / 60000);
-
-            // 3. 状态标签和时钟展示逻辑
-            const statusMsgEl = document.getElementById('status-tag');
-            const countdownEl = document.getElementById('countdown');
-
-            if (isBeforeWork) {
-                statusMsgEl.innerText = "未上班";
-                statusMsgEl.style.backgroundColor = "var(--text-sub)";
-                countdownEl.style.color = "var(--text-main)";
-                countdownEl.innerText = formatTimeMs(start - now); // 改为距离上班的时间
-            }
-            else if (isLunching) {
-                statusMsgEl.innerText = "午休中";
-                statusMsgEl.style.backgroundColor = "var(--color-lunch)";
-                countdownEl.style.color = "var(--text-main)";
-                countdownEl.innerText = formatTimeMs(end - now);
-            }
-            else if (isOvertime) {
-                statusMsgEl.innerText = "加班中";
-                statusMsgEl.style.backgroundColor = "var(--color-overtime)";
-                countdownEl.style.color = "var(--color-overtime)";
-                countdownEl.innerText = "+" + formatTimeMs(now - end);
-            }
-            else {
-                statusMsgEl.innerText = "工作中";
-                statusMsgEl.style.backgroundColor = "var(--text-main)";
-                countdownEl.style.color = "var(--text-main)";
-                countdownEl.innerText = formatTimeMs(end - now);
-            }
-
-            // 4. 下班提醒触发器
-            let physicalRemainingMs = end - now;
-            checkAndNotify(physicalRemainingMs);
-        }
-
-        function startTimer() {
-            if (timerInterval) clearInterval(timerInterval);
-            timerInterval = setInterval(updateMainView, 1000);
-        }
-
-        init();
-    </script>
+    function startTimer() { setInterval(updateMainView, 1000); }
+    init();
+</script>
 </body>
-
 </html>
